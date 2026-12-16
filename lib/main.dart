@@ -43,11 +43,12 @@ class _CalculatorState extends State<Calculator> {
 
   // Calculator buttons
   final List<String> _buttons = [
-    '7', '8', '9', '/',
-    '4', '5', '6', '*',
-    '1', '2', '3', '-',
-    'C', '0', '=', '+',
-  ];
+  '7', '8', '9', '/',
+  '4', '5', '6', '*',
+  '1', '2', '3', '-',
+  'C', '0', '=', '+',
+  'x²',
+];
 
   // Check whether a button is an arithmetic operator
   bool _isOperator(String value) {
@@ -57,6 +58,27 @@ class _CalculatorState extends State<Calculator> {
   // Handle calculator button presses
   void _onButtonPressed(String value) {
     setState(() {
+
+      // Square the current expression or previous result
+if (value == 'x²') {
+  if (_expression.isEmpty) {
+    return;
+  }
+
+  if (!_calculated) {
+    _calculate();
+  }
+
+  final number = double.tryParse(_result);
+
+  if (number == null) {
+    return;
+  }
+
+  _expression = '($number)*($number)';
+  _calculate();
+  return;
+}
       // Clear the calculator
       if (value == 'C') {
         _expression = '';
@@ -173,7 +195,7 @@ class _CalculatorState extends State<Calculator> {
       return Colors.green.shade700;
     }
 
-    if (_isOperator(value)) {
+    if (_isOperator(value) || value == 'x²') {
       return Colors.deepPurple;
     }
 
